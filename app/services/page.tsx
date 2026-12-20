@@ -35,7 +35,7 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24">
         <div className="page-shell space-y-4">
           {services.map((service, index) => (
-            <Reveal key={service.slug} delay={0.04 * index} amount={0.12}>
+            <Reveal key={service.slug} delay={0.04 * index}>
               <Link
                 href={`/services/${service.slug}`}
                 className="group grid overflow-hidden rounded-3xl border border-forest/10 bg-ivory transition-all duration-500 hover:border-forest/20 hover:shadow-soft lg:grid-cols-[0.82fr_1.18fr]"

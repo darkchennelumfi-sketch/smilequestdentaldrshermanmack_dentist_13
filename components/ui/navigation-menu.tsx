@@ -44,7 +44,7 @@ function NavigationMenuTrigger({
   return (
     <NavigationMenuPrimitive.Trigger
       className={cn(
-        "group/trigger inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-forest/80 transition-colors hover:bg-forest/5 hover:text-forest focus-visible:outline-none data-[state=open]:bg-forest/5",
+        "group/trigger inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-medium text-forest/80 transition-colors hover:bg-forest/5 hover:text-forest focus-visible:outline-none data-[state=open]:bg-forest/5",
         className,
       )}
       {...props}

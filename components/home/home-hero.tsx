@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Phone, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
 export function HomeHero() {
-  const prefersReducedMotion = useReducedMotion();
-  const initial = prefersReducedMotion ? false : { opacity: 0, y: 26 };
-
   return (
     <section className="relative isolate overflow-hidden bg-forest pt-28 pb-0 text-cream lg:pt-32">
       <div className="grain absolute inset-0" aria-hidden="true" />
@@ -33,11 +27,9 @@ export function HomeHero() {
       <div className="page-shell relative z-10">
         <div className="grid items-center gap-14 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
           <div className="max-w-3xl">
-            <motion.div
-              initial={initial}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease }}
-              className="inline-flex items-center gap-3 rounded-full border border-cream/15 bg-cream/5 py-2 pr-5 pl-2 backdrop-blur-md"
+            <div
+              style={{ animationDelay: "0s" }}
+              className="hero-enter inline-flex items-center gap-3 rounded-full border border-cream/15 bg-cream/5 py-2 pr-5 pl-2 backdrop-blur-md"
             >
               <span className="grid size-7 place-items-center rounded-full bg-gold/15 text-gold">
                 <Sparkles className="size-3.5" />
@@ -45,13 +37,11 @@ export function HomeHero() {
               <span className="text-eyebrow text-cream/70">
                 Devils Lake, North Dakota
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={initial}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.08, ease }}
-              className="mt-8 text-[clamp(3.15rem,7.8vw,6.9rem)] leading-[0.93] font-light tracking-[-0.045em]"
+            <h1
+              style={{ animationDelay: "0.08s" }}
+              className="hero-enter mt-8 text-[clamp(3.15rem,7.8vw,6.9rem)] leading-[0.93] font-light tracking-[-0.045em]"
             >
               Your dental
               <br />
@@ -59,24 +49,20 @@ export function HomeHero() {
               <span className="italic text-gold">Devils Lake,</span>
               <br />
               ND
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={initial}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.18, ease }}
-              className="mt-8 max-w-xl text-base leading-7 text-cream/68 sm:text-lg sm:leading-8"
+            <p
+              style={{ animationDelay: "0.18s" }}
+              className="hero-enter mt-8 max-w-xl text-base leading-7 text-cream/68 sm:text-lg sm:leading-8"
             >
               At SmileQuest Dental, we don’t do quick fixes or one-size-fits-all
               solutions. We believe in a tailored and personalized approach for
               lasting results.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={initial}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.26, ease }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+            <div
+              style={{ animationDelay: "0.26s" }}
+              className="hero-enter mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <Button asChild size="lg" variant="light" className="group">
                 <Link href="/request-appointment">
@@ -90,13 +76,11 @@ export function HomeHero() {
                   {site.phone}
                 </a>
               </Button>
-            </motion.div>
+            </div>
 
-            <motion.dl
-              initial={initial}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.38, ease }}
-              className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-cream/12 pt-6"
+            <dl
+              style={{ animationDelay: "0.38s" }}
+              className="hero-enter mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-cream/12 pt-6"
             >
               {[
                 { value: "3", label: "Dentists on our team" },
@@ -110,14 +94,12 @@ export function HomeHero() {
                   </dd>
                 </div>
               ))}
-            </motion.dl>
+            </dl>
           </div>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease }}
-            className="relative mx-auto w-full max-w-[34rem] lg:mr-0"
+          <div
+            style={{ animationDelay: "0.2s" }}
+            className="hero-enter relative mx-auto w-full max-w-[34rem] lg:mr-0"
           >
             <div
               aria-hidden="true"
@@ -175,13 +157,13 @@ export function HomeHero() {
               <Sparkles className="size-5 text-gold" />
             </div>
 
-            <div className="absolute bottom-16 -left-4 hidden rounded-2xl border border-cream/15 bg-cream/95 p-4 text-forest shadow-lift backdrop-blur-md sm:block lg:-left-10">
+            <div className="absolute top-2 -left-4 hidden rounded-2xl border border-cream/15 bg-cream/95 p-4 text-forest shadow-lift backdrop-blur-md sm:block lg:-left-10">
               <p className="text-eyebrow text-oxblood">Comprehensive care</p>
               <p className="mt-1 max-w-[11rem] font-display text-lg leading-snug">
                 All your dentistry needs, under one roof.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="relative flex items-center justify-between border-t border-cream/10 py-5 text-[0.65rem] tracking-[0.16em] text-cream/60 uppercase">

@@ -101,7 +101,7 @@ export default function PlanYourVisitPage() {
               );
 
               return (
-                <Reveal key={item.label} delay={0.06 * index} amount={0.15}>
+                <Reveal key={item.label} delay={0.06 * index}>
                   {item.external ? (
                     <a
                       href={item.href}

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { CalendarDays, MapPin, Phone } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 
 import { site } from "@/lib/site";
 
@@ -13,14 +12,9 @@ const actions = [
 ] as const;
 
 export function QuickActions() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <>
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-        animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-        transition={{ delay: 1.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <div
         className="fixed right-4 bottom-5 z-30 hidden flex-col gap-2 md:flex"
       >
         {actions.map((action) => {
@@ -58,7 +52,7 @@ export function QuickActions() {
             </Link>
           );
         })}
-      </motion.div>
+      </div>
 
       <div className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-3 overflow-hidden rounded-2xl border border-cream/15 bg-forest/95 shadow-[0_18px_50px_-12px_rgba(18,29,23,0.7)] backdrop-blur-xl md:hidden">
         {actions.map((action) => {

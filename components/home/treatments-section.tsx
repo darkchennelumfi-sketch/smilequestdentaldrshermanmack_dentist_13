@@ -33,7 +33,7 @@ export function TreatmentsSection() {
 
         <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {treatments.map((treatment, index) => (
-            <Reveal key={treatment.name} delay={0.05 * index} amount={0.12}>
+            <Reveal key={treatment.name} delay={0.05 * index}>
               <Link
                 href={treatment.href}
                 className="group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-3xl border border-forest/10 bg-ivory p-6 transition-all duration-500 hover:-translate-y-1 hover:border-forest hover:bg-forest hover:shadow-soft sm:p-7"

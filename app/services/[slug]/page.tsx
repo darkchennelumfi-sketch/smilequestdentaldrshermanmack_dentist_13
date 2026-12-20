@@ -241,7 +241,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
               <div className="mt-12 space-y-4">
                 {service.sections.map((section, index) => (
-                  <Reveal key={section.id} delay={0.04 * index} amount={0.08}>
+                  <Reveal key={section.id} delay={0.04 * index}>
                     <article
                       id={section.id}
                       className="group relative overflow-hidden rounded-3xl border border-forest/10 bg-ivory p-6 transition-colors hover:border-forest/20 sm:p-8"

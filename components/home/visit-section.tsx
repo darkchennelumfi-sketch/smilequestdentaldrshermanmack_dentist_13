@@ -139,7 +139,7 @@ export function VisitSection() {
               );
 
               return (
-                <Reveal key={step.title} delay={0.06 * index} amount={0.1}>
+                <Reveal key={step.title} delay={0.06 * index}>
                   {step.external ? (
                     <a href={step.href} target="_blank" rel="noreferrer" className="block h-full">
                       {content}

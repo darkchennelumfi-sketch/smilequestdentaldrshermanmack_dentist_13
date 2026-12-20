@@ -139,7 +139,7 @@ export default function AboutPage() {
             {teamFacts.map((fact, index) => {
               const Icon = fact.icon;
               return (
-                <Reveal key={fact.label} delay={0.06 * index} amount={0.15}>
+                <Reveal key={fact.label} delay={0.06 * index}>
                   <div className="group relative overflow-hidden rounded-3xl border border-forest/10 bg-ivory p-7 transition-colors duration-300 hover:border-forest/20">
                     <Icon className="size-5 text-oxblood" />
                     <p className="mt-8 font-display text-5xl leading-none text-forest">
@@ -175,7 +175,7 @@ export default function AboutPage() {
 
           <div className="mt-12 space-y-4">
             {dentists.map((dentist, index) => (
-              <Reveal key={dentist.slug} delay={0.05 * index} amount={0.08}>
+              <Reveal key={dentist.slug} delay={0.05 * index}>
                 <article
                   id={dentist.slug}
                   className="overflow-hidden rounded-3xl border border-forest/10 bg-ivory"
@@ -296,7 +296,7 @@ export default function AboutPage() {
 
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {approach.map((item, index) => (
-              <Reveal key={item.title} delay={0.06 * index} amount={0.15}>
+              <Reveal key={item.title} delay={0.06 * index}>
                 <article className="relative h-full overflow-hidden rounded-3xl border border-cream/10 bg-cream/5 p-6 backdrop-blur-md sm:p-8">
                   <span className="font-mono text-[0.65rem] tracking-[0.2em] text-cream/60">
                     0{index + 1}

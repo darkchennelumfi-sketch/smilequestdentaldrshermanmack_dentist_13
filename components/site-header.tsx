@@ -24,6 +24,11 @@ import {
 import { navigation, services, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+// The header already has a "Request Appointment" button next to the menu.
+const desktopNavigation = navigation.filter(
+  (item) => item.href !== "/request-appointment",
+);
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -96,7 +101,7 @@ export function SiteHeader() {
         >
           <NavigationMenu>
             <NavigationMenuList>
-              {navigation.map((item) =>
+              {desktopNavigation.map((item) =>
                 item.children ? (
                   <NavigationMenuItem key={item.label}>
                     <NavigationMenuTrigger
@@ -164,7 +169,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "relative inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors",
+                        "relative inline-flex h-10 items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors",
                         scrolled
                           ? "text-forest/80 hover:bg-forest/5 hover:text-forest"
                           : "text-cream/80 hover:bg-cream/10 hover:text-cream",
@@ -183,7 +188,7 @@ export function SiteHeader() {
           <a
             href={site.phoneHref}
             className={cn(
-              "hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors md:inline-flex",
+              "hidden items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors md:inline-flex lg:hidden xl:inline-flex",
               scrolled
                 ? "text-forest/70 hover:bg-forest/5 hover:text-forest"
                 : "text-cream/75 hover:bg-cream/10 hover:text-cream",

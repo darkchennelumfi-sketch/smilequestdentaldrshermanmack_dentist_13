@@ -55,7 +55,6 @@ export function ServicesSection() {
             <Reveal
               key={service.slug}
               delay={0.06 * index}
-              amount={0.12}
               className={spans[index]}
             >
               <Link

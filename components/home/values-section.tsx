@@ -49,7 +49,7 @@ export function ValuesSection() {
 
         <div className="mt-16 grid gap-4 md:grid-cols-3 lg:mt-20">
           {values.map((value, index) => (
-            <Reveal key={value.title} delay={0.08 * index} amount={0.15}>
+            <Reveal key={value.title} delay={0.08 * index}>
               <article className="group relative h-full overflow-hidden rounded-3xl border border-forest/10 bg-ivory p-7 transition-all duration-500 hover:-translate-y-1 hover:border-oxblood/20 hover:shadow-soft sm:p-9">
                 <div
                   aria-hidden="true"
